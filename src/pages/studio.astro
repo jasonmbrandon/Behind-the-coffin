@@ -1,0 +1,76 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import { site, img } from "../data/site";
+const rooms = [
+  ["studio-door", "The door", "Coffin-shaped, and the only way in."],
+  ["studio-lounge", "The lounge", "Candlelight, velvet and a quiet minute before we start."],
+  ["studio-chair", "The chair", "Where the work happens, with nobody else in the room."],
+  ["studio-details", "The details", "Small things, chosen on purpose."],
+];
+const pillars = [
+  ["Private", "A private studio, by appointment. One artist and one client at a time."],
+  ["Comfortable", "Take your time, take a break, ask anything. Nobody is rushing you."],
+  ["Clean", "Every surface cleaned and disinfected between clients."],
+  ["Sterile", "Fresh single-use needles and sterilized equipment for every tattoo."],
+];
+---
+<Base title="The Private Tattoo Studio | Behind the Coffin Tattoos, Santa Clarita" description="Step into the parlor: a private tattoo studio in Santa Clarita built for one artist and one client at a time. Clean, sterile, comfortable and by appointment.">
+  <PageHero eyebrow="The studio" title="Step into the parlor" lede="A private studio in Santa Clarita. Built for one artist and one client at a time." image={img("studio-lounge", 1920)} />
+
+  <section class="px-5 py-20 md:px-8">
+    <div class="mx-auto max-w-7xl space-y-28 md:space-y-40">
+      {rooms.map(([file, title, line], i) => (
+        <article class:list={["grid items-center gap-10 md:grid-cols-12", i % 2 && "md:[&>*:first-child]:order-2"]}>
+          <div class="overflow-hidden md:col-span-7" data-reveal>
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src={img(file, 1200)} alt={`${title} at Behind the Coffin Tattoos`} loading="lazy" class="h-[120%] w-full object-cover" data-parallax="8" />
+            </div>
+          </div>
+          <div class="md:col-span-5">
+            <p class="font-display text-7xl text-brass/60" data-reveal>0{i + 1}</p>
+            <h2 class="h-display mt-2 text-4xl md:text-5xl" data-split>{title}</h2>
+            <p class="mt-5 text-2xl text-foreground/85" data-reveal>{line}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-wood/40 px-5 py-28 md:px-8">
+    <div class="mx-auto max-w-7xl">
+      <div class="text-center">
+        <p class="eyebrow" data-reveal>Privacy, comfort, cleanliness</p>
+        <h2 class="h-display mt-4 text-4xl md:text-6xl" data-split>Done properly</h2>
+      </div>
+      <div class="mt-16 grid gap-px bg-brass/30 sm:grid-cols-2 lg:grid-cols-4">
+        {pillars.map(([t, d], i) => (
+          <div class="bg-background p-8" data-reveal data-delay={String(i * 0.08)}>
+            <h3 class="font-display text-xl uppercase tracking-[0.15em] text-gold">{t}</h3>
+            <p class="mt-4 text-lg text-ash">{d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="px-5 py-28 md:px-8">
+    <div class="mx-auto grid max-w-6xl gap-12 md:grid-cols-2">
+      <div>
+        <p class="eyebrow" data-reveal>Find the door</p>
+        <h2 class="h-display mt-4 text-4xl md:text-6xl" data-split>Visit</h2>
+        <address class="mt-8 not-italic text-2xl leading-relaxed" data-reveal>
+          Behind the Coffin Tattoos<br />{site.street}<br />{site.city}, {site.region} {site.zip}
+        </address>
+        <p class="font-ui mt-6 text-sm leading-7 text-ash" data-reveal>{site.hours}<br />By appointment<br /><a href={site.tel} class="text-gold hover:underline">{site.phone}</a></p>
+        <div class="mt-8 flex flex-wrap gap-4" data-reveal>
+          <a href={site.maps} target="_blank" rel="noopener" class="btn-ghost">Get directions</a>
+          <a href="/book" class="btn-gold">Start Your Piece</a>
+        </div>
+      </div>
+      <div class="aspect-square overflow-hidden border border-brass/40 md:aspect-auto" data-reveal>
+        <iframe title="Map to Behind the Coffin Tattoos" src="https://www.google.com/maps?q=21021+Soledad+Canyon+Rd+Ste+104B+Santa+Clarita+CA+91351&output=embed" class="h-full min-h-[360px] w-full" style="filter: grayscale(1) invert(.92) sepia(.35) contrast(.9);" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+</Base>

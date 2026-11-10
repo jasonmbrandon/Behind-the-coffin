@@ -1,0 +1,20 @@
+---
+import Legal from "../components/Legal.astro";
+const sections: [string, string[]][] = [
+  ["What we collect", [
+    "When you send a consultation request we collect what you type into the form: your name, phone number, email, preferred way to be contacted, tattoo idea, placement, size, budget, timing and any reference images you upload.",
+    "If you text, call or email the studio, we keep that conversation so we can follow up on your piece.",
+  ]],
+  ["How we use it", ["We use your information only to answer your request, plan your tattoo, schedule your appointment and follow up afterward. We do not sell your information and we do not send marketing to people who have not asked for it."]],
+  ["Who sees it", [
+    "Your request goes to Trent Stone. Service providers that help us run the website and email, such as hosting and form delivery, process it on our behalf and only to deliver it.",
+    "Payments are handled by the payment method you choose, such as a card processor, Apple Pay, Venmo, Zelle or Affirm. We do not collect or store your card details on this website.",
+  ]],
+  ["Your reference photos and tattoo photos", ["Reference images you upload are used only to design your piece. With your permission, we may photograph your finished tattoo for the portfolio or social media. We ask first and you can say no."]],
+  ["Cookies and analytics", ["This website may use basic analytics to understand which pages are visited and how people reach the booking form. This does not identify you personally."]],
+  ["Age", ["Tattoo services are for people 18 and older with valid ID. We do not knowingly collect information from anyone under 18 through this website."]],
+  ["Your choices", ["You can ask us to see, correct or delete the information you sent us. Email trentstonetattoos@gmail.com or text 661-349-5440."]],
+  ["Contact", ["Behind the Coffin Tattoos, 21021 Soledad Canyon Rd Ste 104B, Santa Clarita, CA 91351. trentstonetattoos@gmail.com."]],
+];
+---
+<Legal title="Privacy Policy | Behind the Coffin Tattoos" heading="Privacy" lede="What we collect when you reach out, and what we do with it." description="How Behind the Coffin Tattoos collects and uses the information you send through the consultation form." sections={sections} />

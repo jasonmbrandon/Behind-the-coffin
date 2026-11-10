@@ -1,0 +1,46 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import { site, img } from "../data/site";
+const steps = [
+  ["Leave with a plan.", "Before you go, ask what covering was used, how long it stays on, how to remove it, and which product to use after. These details aren't interchangeable."],
+  ["Keep day one low-drama.", "Leave the covering on for the time you were given, keep your hands off it, and keep it away from anything that rubs, snags or gets it dirty."],
+  ["Make week one boring and consistent.", "Clean and moisturize exactly as instructed. Don't switch routines or smother it in product."],
+  ["Plan around workouts, water and friction.", "Heavy sweat, gear rubbing, repeated stretching and shared or dirty water all matter. Tell your artist what your week looks like."],
+  ["Expect it to change.", "Soreness, redness, itching and flaking can be normal. Larger pieces take longer to heal. If something worsens instead of improving, contact the studio or a medical professional."],
+  ["Make the first night easy.", "Loose sleepwear, clean sheets, and a small adjustment to how you sleep if the tattoo is on a shoulder, rib, hip, back or arm."],
+  ["Protect it for life.", "Once healed, use broad-spectrum, water-resistant SPF 30+ in the sun and moisturize when the skin feels dry."],
+];
+const roman = ["I", "II", "III", "IV", "V", "VI", "VII"];
+---
+<Base title="Tattoo Planning & Aftercare Guide (PDF) | Behind the Coffin Tattoos" description="Plan it well, heal it well. Download Trent Stone's planning and aftercare guide: tattoo brief, appointment-day checklist and full aftercare chapter.">
+  <PageHero eyebrow="Planning & aftercare" title="Plan it well. Heal it well." lede="One guide for before, during and after your session." image={img("studio-details", 1200)}>
+    <a href={site.guidePdf} target="_blank" rel="noopener" class="btn-gold mt-10" data-reveal data-delay="0.35">Download the guide (PDF)</a>
+  </PageHero>
+
+  <section class="px-5 pb-24 md:px-8">
+    <div class="mx-auto max-w-3xl">
+      <p class="border-l border-gold pl-6 text-xl leading-relaxed text-foreground/85" data-reveal>
+        Healing is part of the tattoo. My instructions for your piece come first. The download covers planning your piece, a tattoo brief, an appointment-day checklist and the full aftercare chapter. The aftercare basics are below.
+      </p>
+      <ol class="mt-20 space-y-16">
+        {steps.map(([t, d], i) => (
+          <li class="grid grid-cols-[4.5rem_1fr] gap-6 md:grid-cols-[6rem_1fr]" data-step>
+            <span class="numeral font-display text-4xl md:text-5xl">{roman[i]}</span>
+            <div data-reveal>
+              <h2 class="font-display text-xl uppercase tracking-[0.12em] text-foreground md:text-2xl">{t}</h2>
+              <p class="mt-3 text-lg leading-relaxed text-ash">{d}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div class="mt-24 border-t border-brass/40 pt-12 text-center">
+        <p class="text-xl">Questions? <a href={site.sms} class="text-gold hover:underline">Text {site.phone}</a></p>
+        <div class="mt-8 flex flex-wrap justify-center gap-4">
+          <a href="/book" class="btn-gold">Start Your Piece</a>
+          <a href="/faq" class="btn-ghost">Read the FAQ</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,83 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { site, img, gallery } from "../data/site";
+const filters = ["All", "Traditional", "Black & Gray", "Blackwork", "Custom"];
+---
+<Base title="Tattoo Portfolio | Behind the Coffin Tattoos, Santa Clarita" description="Custom tattoo portfolio by Trent Stone: American traditional, black & gray, blackwork and custom originals. Every piece drawn for one person.">
+  <PageHero eyebrow="Selected work" title="The work" lede="Every piece drawn for one person. None of it repeated." />
+
+  <section class="px-5 pb-24 md:px-8">
+    <div class="mx-auto max-w-7xl">
+      <div class="flex flex-wrap justify-center gap-2" role="group" aria-label="Filter by style" data-reveal>
+        {filters.map((f) => (
+          <button type="button" data-filter={f} aria-pressed={f === "All" ? "true" : "false"} class="filter-btn font-ui border border-brass px-5 py-2 text-[0.7rem] uppercase tracking-[0.22em] transition-colors">{f}</button>
+        ))}
+      </div>
+      <p id="count" class="font-ui mt-6 text-center text-xs text-ash" aria-live="polite"></p>
+
+      <ul id="grid" class="mt-10 columns-2 gap-4 md:columns-3 md:gap-5">
+        {gallery.map((g) => (
+          <li data-style={g.style} class="gallery-item mb-4 break-inside-avoid md:mb-5">
+            <button type="button" class="group relative block w-full overflow-hidden bg-wood text-left" data-lightbox={img(g.file, 1200)} data-alt={g.alt}>
+              <img src={img(g.file, 800)} alt={g.alt} loading="lazy" class="w-full transition-transform duration-700 group-hover:scale-105" />
+              <span class="font-ui absolute bottom-3 left-3 bg-background/85 px-2 py-1 text-[0.6rem] uppercase tracking-[0.2em] text-gold">{g.style}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+
+      <div class="mt-20 text-center">
+        <p class="text-xl text-ash">More on Instagram, fresh from the chair.</p>
+        <a href={site.instagram} target="_blank" rel="noopener" class="font-display mt-3 inline-block text-xl uppercase tracking-[0.15em] text-gold hover:underline">{site.handle}</a>
+      </div>
+    </div>
+  </section>
+
+  <dialog id="lightbox" class="m-auto max-h-[92vh] max-w-[92vw] bg-transparent p-0 backdrop:bg-black/90">
+    <form method="dialog"><button class="font-ui absolute right-2 top-2 z-10 bg-background/80 px-3 py-2 text-xs uppercase tracking-[0.2em] text-gold" aria-label="Close">Close ✕</button></form>
+    <img id="lightbox-img" src="" alt="" class="max-h-[92vh] max-w-[92vw] object-contain" />
+  </dialog>
+
+  <CtaBand />
+
+  <style>
+    .filter-btn[aria-pressed="true"] { background: var(--color-4); border-color: var(--color-4); color: var(--ink); }
+    .filter-btn[aria-pressed="false"]:hover { border-color: var(--color-4); color: var(--color-4); }
+  </style>
+
+  <script>
+    import gsap from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+    const btns = [...document.querySelectorAll<HTMLButtonElement>("[data-filter]")];
+    const items = [...document.querySelectorAll<HTMLElement>(".gallery-item")];
+    const count = document.getElementById("count")!;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function apply(style: string, animate = true) {
+      btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === style)));
+      const shown = items.filter((el) => style === "All" || el.dataset.style === style);
+      items.forEach((el) => (el.hidden = !shown.includes(el)));
+      count.textContent = `${shown.length} piece${shown.length === 1 ? "" : "s"}`;
+      if (animate && !reduced) gsap.fromTo(shown, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.04, ease: "power3.out" });
+      ScrollTrigger.refresh();
+    }
+    btns.forEach((b) => b.addEventListener("click", () => {
+      const s = b.dataset.filter!;
+      apply(s);
+      const u = new URL(location.href);
+      s === "All" ? u.searchParams.delete("style") : u.searchParams.set("style", s);
+      history.replaceState(null, "", u);
+    }));
+    const initial = new URL(location.href).searchParams.get("style");
+    apply(btns.some((b) => b.dataset.filter === initial) ? initial! : "All", false);
+
+    const dlg = document.getElementById("lightbox") as HTMLDialogElement;
+    const lbImg = document.getElementById("lightbox-img") as HTMLImageElement;
+    document.querySelectorAll<HTMLButtonElement>("[data-lightbox]").forEach((b) => b.addEventListener("click", () => {
+      lbImg.src = b.dataset.lightbox!; lbImg.alt = b.dataset.alt!; dlg.showModal();
+    }));
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+  </script>
+</Base>

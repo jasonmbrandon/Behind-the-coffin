@@ -1,0 +1,56 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { img } from "../data/site";
+const faqs: [string, string, string?][] = [
+  ["How much does a tattoo cost?", "Price depends on size, detail, placement and the time the piece needs. Once I see your idea, I'll give you a quote. The studio also has a minimum per session, which I'll confirm with you when we talk."],
+  ["Do I need a deposit?", "Yes. A deposit locks your date and your design time. The amount is set during your consultation with Trent, and I accept Visa, Mastercard, Discover, Amex, Apple Pay, Venmo and Zelle."],
+  ["Can I pay over time?", "Yes. Big piece? You can pay over time with Affirm. Ask me when we talk and I'll walk you through it.", "financing"],
+  ["What if I need to cancel or reschedule?", "If you cancel a set appointment, your deposit is forfeited. I can move your appointment, but a $50 rescheduling fee is required. Text me as early as you can."],
+  ["How old do I have to be?", "You must be 18 or older, and you need a valid government-issued photo ID at your appointment. No exceptions."],
+  ["What should I bring?", "Your ID, any reference images you haven't already sent, and a snack and water for longer sessions. Wear something comfortable that gives easy access to the area being tattooed."],
+  ["How should I prepare?", "Get a good night's sleep, eat a real meal and drink plenty of water beforehand. Skip alcohol the day before, avoid sunburn on the area, and moisturize the skin in the days leading up to your session."],
+  ["Does it hurt?", "Some, yes. It depends on where it goes and your own tolerance. Bonier or more sensitive spots like ribs, spine, feet and hands hurt more than fleshy areas. We can take breaks whenever you need one."],
+  ["Do you do touch-ups?", "Once your tattoo has fully healed, text me a photo and I'll take a look. If it needs a touch-up, we'll set it up."],
+  ["Can you cover up an old tattoo?", "Often, yes. It depends on the size, darkness and age of the old tattoo. Send a clear photo with your request and I'll tell you what's possible."],
+];
+const ld = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
+---
+<Base title="Tattoo FAQ: Pricing, Deposits, Prep | Behind the Coffin Tattoos" description="Answers on tattoo pricing, deposits, Affirm financing, cancellations, age and ID, prep, pain, touch-ups and cover-ups at Behind the Coffin Tattoos.">
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <PageHero eyebrow="Questions" title="FAQ" lede="The short answers. For anything else, text me." />
+
+  <section class="px-5 pb-24 md:px-8">
+    <div class="mx-auto max-w-3xl divide-y divide-brass/30 border-y border-brass/30">
+      {faqs.map(([q, a, id]) => (
+        <details id={id} class="group" data-reveal>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-7 [&::-webkit-details-marker]:hidden">
+            <h2 class="font-display text-lg uppercase tracking-[0.1em] text-foreground transition-colors group-hover:text-gold md:text-xl">{q}</h2>
+            <span class="relative h-4 w-4 shrink-0" aria-hidden="true">
+              <span class="absolute left-0 top-1/2 h-px w-4 bg-gold"></span>
+              <span class="absolute left-1/2 top-0 h-4 w-px bg-gold transition-transform duration-300 group-open:rotate-90"></span>
+            </span>
+          </summary>
+          <p class="pb-8 pr-10 text-xl leading-relaxed text-ash">{a}</p>
+        </details>
+      ))}
+    </div>
+
+    <div class="relative mx-auto mt-20 max-w-5xl overflow-hidden" data-reveal>
+      <img src={img("studio-lounge", 1200)} alt="" loading="lazy" class="h-72 w-full object-cover opacity-40" />
+      <div class="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-t from-background/90 to-background/40 p-6 text-center">
+        <h2 class="h-display text-3xl md:text-4xl">Healing a new tattoo?</h2>
+        <p class="mt-3 text-xl">Planning and aftercare, in one downloadable guide.</p>
+        <a href="/planning" class="btn-ghost mt-6">Planning &amp; aftercare</a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+
+  <script>
+    const hash = location.hash.slice(1);
+    if (hash) (document.getElementById(hash) as HTMLDetailsElement | null)?.setAttribute("open", "");
+  </script>
+</Base>

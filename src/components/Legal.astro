@@ -1,0 +1,23 @@
+---
+import Base from "../layouts/Base.astro";
+interface Props { title: string; heading: string; lede: string; description: string; sections: [string, string[]][] }
+const { title, heading, lede, description, sections } = Astro.props;
+---
+<Base title={title} description={description}>
+  <section class="px-5 pb-28 pt-40 md:px-8">
+    <div class="mx-auto max-w-3xl">
+      <p class="eyebrow">Behind the Coffin Tattoos</p>
+      <h1 class="h-display mt-4 text-5xl md:text-7xl">{heading}</h1>
+      <p class="mt-5 text-xl text-foreground/85">{lede}</p>
+      <p class="font-ui mt-4 text-xs uppercase tracking-[0.2em] text-ash">Last updated October 30, 2026</p>
+      <div class="mt-14 space-y-12">
+        {sections.map(([h, ps]) => (
+          <section>
+            <h2 class="font-display text-lg uppercase tracking-[0.15em] text-gold">{h}</h2>
+            {ps.map((p) => <p class="mt-4 text-lg leading-relaxed text-ash">{p}</p>)}
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

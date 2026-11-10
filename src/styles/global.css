@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+:root {
+  --color-4: #c9a24a;
+  --color-19: #8a6b2f;
+  --wood: #1a1411;
+  --ink: #0b0a09;
+  --bone: #e9e1d3;
+  --ash: #b3a995;
+}
+
+@theme {
+  --color-background: #0b0a09;
+  --color-foreground: #e9e1d3;
+  --color-gold: #c9a24a;
+  --color-brass: #8a6b2f;
+  --color-wood: #1a1411;
+  --color-ash: #b3a995;
+  --font-display: "Cinzel", serif;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-black: "UnifrakturMaguntia", serif;
+  --font-ui: "Inter", system-ui, sans-serif;
+}
+
+html { background: var(--ink); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+body {
+  @apply bg-background text-foreground font-serif antialiased;
+  font-size: 1.125rem;
+}
+
+/* Film grain over everything */
+body::after {
+  content: "";
+  position: fixed; inset: -50%;
+  pointer-events: none; z-index: 60;
+  opacity: .07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(6) infinite;
+}
+@keyframes grain {
+  0%,100% { transform: translate(0,0) } 20% { transform: translate(-3%,2%) }
+  40% { transform: translate(2%,-3%) } 60% { transform: translate(-2%,-1%) } 80% { transform: translate(3%,3%) }
+}
+
+@utility eyebrow { @apply font-ui text-[0.7rem] uppercase tracking-[0.35em] text-gold; }
+@utility h-display { @apply font-display uppercase tracking-[0.06em] text-gold leading-[1.05]; }
+@utility btn-base {
+  @apply font-ui inline-flex items-center justify-center gap-2 px-7 py-3.5 text-xs uppercase tracking-[0.25em] transition-colors duration-300;
+}
+@utility btn-gold { @apply btn-base bg-gold text-background hover:bg-[#dcb862]; }
+@utility btn-ghost { @apply btn-base border border-brass text-foreground hover:border-gold hover:text-gold; }
+@utility rule { @apply mx-auto h-px w-24 bg-gradient-to-r from-transparent via-gold to-transparent; }
+
+/* Candle flicker glow */
+.candle { animation: flicker 4s ease-in-out infinite; }
+@keyframes flicker {
+  0%,100% { opacity: .55 } 30% { opacity: .7 } 45% { opacity: .5 } 70% { opacity: .75 }
+}
+
+/* Reveal defaults (JS animates in; no-JS / reduced motion shows everything) */
+.js [data-reveal] { opacity: 0; transform: translateY(28px); }
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] { opacity: 1 !important; transform: none !important; }
+  body::after, .candle { animation: none; }
+}
+
+:focus-visible { outline: 1px solid var(--color-4); outline-offset: 3px; }
+::selection { background: var(--color-4); color: var(--ink); }

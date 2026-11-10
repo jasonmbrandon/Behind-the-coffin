@@ -1,0 +1,40 @@
+---
+import Base from "../layouts/Base.astro";
+import BookingForm from "../components/react/BookingForm";
+import { site } from "../data/site";
+---
+<Base title="Book a Tattoo Consultation | Behind the Coffin Tattoos, Santa Clarita" description="Start your piece. Six short steps, about three minutes. Share your idea, style, placement and budget, and Trent Stone replies within 24 hours.">
+  <section class="relative overflow-hidden px-5 pb-12 pt-36 text-center md:px-8">
+    <div class="candle pointer-events-none absolute left-1/2 top-10 h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(201,162,74,.16),transparent_65%)]"></div>
+    <p class="eyebrow relative" data-reveal>By appointment</p>
+    <h1 class="h-display relative mt-4 text-5xl md:text-7xl" data-split>Start your piece</h1>
+    <p class="relative mt-5 text-xl text-foreground/85" data-reveal>Bring the idea. We'll talk ink. Six short steps, about three minutes.</p>
+  </section>
+
+  <section class="px-5 pb-28 md:px-8">
+    <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <BookingForm client:load />
+      <aside class="space-y-6 lg:sticky lg:top-28 lg:self-start">
+        <div class="border border-brass/40 p-6">
+          <h2 class="font-display text-sm uppercase tracking-[0.2em] text-gold">Deposit &amp; minimum</h2>
+          <p class="mt-3 text-base text-ash">A deposit locks your date. The amount is set during your consultation with Trent. Cancel a set appointment and the deposit is forfeited; moving it carries a $50 rescheduling fee.</p>
+        </div>
+        <div class="border border-brass/40 p-6">
+          <h2 class="font-display text-sm uppercase tracking-[0.2em] text-gold">Prefer to talk?</h2>
+          <p class="mt-3 text-base text-ash">Text <a href={site.sms} class="text-gold hover:underline">{site.phone}</a> any time. Open {site.hours}.</p>
+          <p class="mt-3 text-base text-ash">18+ with valid ID. By appointment only.</p>
+        </div>
+        <div class="border border-brass/40 p-6">
+          <h2 class="font-display text-sm uppercase tracking-[0.2em] text-gold">Planning guide</h2>
+          <p class="mt-3 text-base text-ash">Not sure where to start? <a href="/planning" class="text-gold hover:underline">Read Before the Needle</a> and fill in the tattoo brief.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <style is:global>
+    .step-in { animation: stepIn .55s cubic-bezier(.2,.8,.2,1); }
+    @keyframes stepIn { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .step-in { animation: none; } }
+  </style>
+</Base>

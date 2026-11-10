@@ -1,0 +1,17 @@
+---
+import { site } from "../data/site";
+interface Props { line?: string }
+const { line = `${site.hours} · by appointment` } = Astro.props;
+---
+<section class="relative overflow-hidden px-5 py-28 text-center">
+  <div class="candle pointer-events-none absolute left-1/2 top-1/2 h-[480px] w-[480px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(201,162,74,.18),transparent_65%)]"></div>
+  <div class="relative">
+    <div class="rule mb-8" data-reveal></div>
+    <h2 class="h-display text-3xl md:text-5xl" data-split>Bring the idea. We'll talk ink.</h2>
+    <p class="font-ui mt-5 text-sm text-ash" data-reveal>{line}</p>
+    <div class="mt-9 flex flex-wrap justify-center gap-4" data-reveal data-delay="0.15">
+      <a href="/book" class="btn-gold">Start Your Piece</a>
+      <a href={site.sms} class="btn-ghost">Text Trent</a>
+    </div>
+  </div>
+</section>

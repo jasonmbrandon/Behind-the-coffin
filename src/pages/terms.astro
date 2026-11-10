@@ -1,0 +1,19 @@
+---
+import Legal from "../components/Legal.astro";
+const sections: [string, string[]][] = [
+  ["Appointments", ["Tattoos are done by appointment only. Sending a consultation request does not book a session. Trent replies within 24 hours to talk through your idea, and your date is held once your deposit is paid."]],
+  ["Age and ID", ["You must be 18 or older and show valid government-issued ID at your appointment. We cannot tattoo anyone under 18, and we cannot tattoo anyone who is visibly intoxicated."]],
+  ["Deposits", ["A deposit is required to hold your date and your design time. The amount is set during your consultation with Trent and is applied to the cost of your tattoo."]],
+  ["Cancelling and rescheduling", [
+    "If you cancel a set appointment, your deposit is forfeited. We can move your appointment, but a $50 rescheduling fee is required.",
+    "Please tell us as early as you can by text so the time can be offered to someone else.",
+  ]],
+  ["Custom artwork", ["Every design is drawn for you. Artwork remains the property of Trent Stone and is made for use as your tattoo only. Please do not ask us to copy another artist's work."]],
+  ["Health and safety", ["You agree to tell us about any medical conditions, allergies, medications or pregnancy that may affect your tattoo or healing. We use single-use needles and sterile procedures. You will sign a consent form before your session."]],
+  ["Healing and touch-ups", ["How a tattoo heals depends on how it is cared for. Follow the aftercare instructions we give you. If a tattoo needs a touch-up, contact us and we will talk it through."]],
+  ["Payment", ["We accept Visa, Mastercard, Discover, Amex, Apple Pay, Venmo, Zelle and Affirm."]],
+  ["Photos", ["We may photograph your finished tattoo for the portfolio or social media. We will ask your permission first."]],
+  ["Contact", ["Behind the Coffin Tattoos, 21021 Soledad Canyon Rd Ste 104B, Santa Clarita, CA 91351. 661-349-5440, trentstonetattoos@gmail.com."]],
+];
+---
+<Legal title="Terms of Service | Behind the Coffin Tattoos" heading="Terms" lede="How appointments, deposits and cancellations work at the studio." description="Appointment, deposit, cancellation and rescheduling terms at Behind the Coffin Tattoos in Santa Clarita." sections={sections} />
