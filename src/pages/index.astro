@@ -88,12 +88,24 @@ const ritual = [
       </div>
       <div class="mt-16 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
         {styleDoors.map((s, i) => (
-          <a href={s.href} class="group relative block aspect-[3/4.4]" data-reveal data-delay={String((i % 4) * 0.08)}>
-            <div class="absolute inset-0 overflow-hidden bg-wood transition-transform duration-700 group-hover:-translate-y-2" style={`clip-path:${coffin}`}>
-              <img src={img(s.img, 800)} alt="" loading="lazy" class="h-full w-full object-cover opacity-40 grayscale transition-all duration-700 group-hover:scale-110 group-hover:opacity-90 group-hover:grayscale-0" />
-              <div class="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent"></div>
+          <a href={s.href} class="style-door group relative block aspect-[3/4.4] focus:outline-none" style="perspective: 1100px;" aria-label={`${s.label} tattoos`} data-reveal data-delay={String((i % 4) * 0.08)}>
+            <!-- behind the door: the work -->
+            <div class="absolute inset-0 overflow-hidden bg-wood" style={`clip-path:${coffin}`}>
+              <img src={img(s.img, 800)} alt="" loading="lazy" class="door-art h-full w-full scale-110 object-cover brightness-50 transition-all duration-1000 ease-out" />
+              <div class="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent"></div>
+              <span class="font-display absolute inset-x-0 bottom-[11%] text-center text-sm uppercase tracking-[0.2em] text-gold md:text-base">{s.label}</span>
             </div>
-            <span class="font-display absolute inset-x-0 bottom-[12%] text-center text-sm uppercase tracking-[0.2em] text-gold md:text-base">{s.label}</span>
+            <!-- the door -->
+            <div class="door-panel absolute inset-0 origin-left" style="transform-style: preserve-3d;">
+              <div class="absolute inset-0 overflow-hidden shadow-[0_0_40px_rgba(0,0,0,.8)]" style={`clip-path:${coffin}; backface-visibility:hidden;`}>
+                <img src={img("studio-door", 800)} alt="" loading="lazy" class="h-full w-full object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-b from-black/10 via-black/35 to-black/70"></div>
+                <span class="font-display absolute inset-x-2 bottom-[11%] text-center text-[0.7rem] uppercase tracking-[0.2em] text-gold drop-shadow-[0_1px_6px_rgba(0,0,0,1)] md:text-sm">{s.label}</span>
+                <span class="absolute right-[12%] top-1/2 h-4 w-1.5 -translate-y-1/2 rounded-full bg-gold/80 shadow-[0_0_8px_rgba(201,162,74,.6)]" aria-hidden="true"></span>
+              </div>
+              <div class="absolute inset-0 bg-wood" style={`clip-path:${coffin}; transform: rotateY(180deg); backface-visibility:hidden;`}></div>
+            </div>
+            <div class="pointer-events-none absolute -inset-1.5 border border-gold/25 transition-colors duration-500 group-hover:border-gold/60" style={`clip-path:${coffin}`}></div>
           </a>
         ))}
       </div>
@@ -176,4 +188,23 @@ const ritual = [
   </section>
 
   <CtaBand line={`${site.hours} · ${site.phone}`} />
+  <style>
+    .door-panel { transition: transform 1s cubic-bezier(.2,.8,.2,1); }
+    .style-door:hover, .style-door:focus-visible, .style-door.is-open { z-index: 2; }
+    .style-door:hover .door-panel,
+    .style-door:focus-visible .door-panel,
+    .style-door.is-open .door-panel { transform: rotateY(-108deg); }
+    .style-door:hover .door-art,
+    .style-door:focus-visible .door-art,
+    .style-door.is-open .door-art { transform: scale(1); filter: brightness(1); }
+    @media (prefers-reduced-motion: reduce) { .door-panel, .door-art { transition: none; } }
+  </style>
+
+  <script>
+    // Touch screens have no hover: open each style door as it scrolls into view
+    if (matchMedia("(hover: none)").matches) {
+      const io = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle("is-open", e.isIntersecting)), { rootMargin: "-30% 0px -30% 0px" });
+      document.querySelectorAll(".style-door").forEach((d) => io.observe(d));
+    }
+  </script>
 </Base>
