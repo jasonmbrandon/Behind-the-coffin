@@ -78,16 +78,30 @@ export function initMotion() {
     });
   });
 
-  // SIGNATURE: the coffin door swings open on scroll, revealing the parlor
+  // SIGNATURE: the coffin door swings open, then you walk through it into the parlor
   const door = document.querySelector<HTMLElement>("[data-door]");
   if (door) {
     const stage = door.closest<HTMLElement>("[data-door-stage]")!;
+    const frame = stage.querySelector<HTMLElement>("[data-door-frame]")!;
+    const room = stage.querySelector<HTMLElement>("[data-door-room]")!;
+    const copy = stage.querySelector<HTMLElement>("[data-door-copy]")!;
+    const vignette = stage.querySelector<HTMLElement>("[data-door-vignette]")!;
+    gsap.set(copy, { opacity: 0, y: 40 });
     const tl = gsap.timeline({
-      scrollTrigger: { trigger: stage, start: "top top", end: "+=140%", scrub: 0.8, pin: true },
+      defaults: { ease: "none" },
+      scrollTrigger: { trigger: stage, start: "top top", end: "+=300%", scrub: 1, pin: true, anticipatePin: 1 },
     });
+    // 1. The door swings open; the room behind it warms up
     tl.to(door, { rotateY: -112, ease: "power2.inOut", duration: 1 })
-      .fromTo("[data-door-room]", { scale: 1.25, filter: "brightness(.25)" }, { scale: 1, filter: "brightness(1)", ease: "power2.out", duration: 1 }, 0)
-      .fromTo("[data-door-copy]", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5 }, 0.55);
+      .fromTo(room, { scale: 1.2, filter: "brightness(.25)" }, { scale: 1.05, filter: "brightness(.75)", ease: "power1.out", duration: 1 }, 0)
+      // 2. Step through: the doorway grows past the edges of the screen and the room fills your view
+      .to(frame, { scale: 6.5, ease: "power2.in", duration: 1.4 }, 1.05)
+      .to(door, { opacity: 0, duration: 0.5 }, 1.2)
+      .to(room, { scale: 1, filter: "brightness(1)", duration: 1.4 }, 1.05)
+      .to(vignette, { opacity: 1, duration: 0.6 }, 1.9)
+      // 3. You're inside
+      .to(copy, { opacity: 1, y: 0, ease: "power2.out", duration: 0.5 }, 2.25)
+      .to({}, { duration: 0.35 });
   }
 
   // Hero: slow push-in + fade as you leave

@@ -54,10 +54,10 @@ const ritual = [
   <!-- SIGNATURE: COFFIN DOOR OPENS -->
   <section data-door-stage class="relative h-[100svh] overflow-hidden">
     <div class="absolute inset-0 flex items-center justify-center">
-      <div class="relative h-[78svh] w-[min(88vw,46svh)]" style="perspective: 1600px;">
+      <div data-door-frame class="relative h-[78svh] w-[min(88vw,46svh)] will-change-transform" style="perspective: 1600px;">
         <!-- the room behind the door -->
         <div class="absolute inset-0 overflow-hidden" style={`clip-path:${coffin}`}>
-          <img src={img("studio-lounge", 1200)} alt="The candlelit lounge inside the studio" class="h-full w-full object-cover" data-door-room loading="lazy" />
+          <img src={img("studio-lounge", 1920)} alt="The candlelit lounge inside the studio" class="h-full w-full object-cover" data-door-room loading="lazy" />
         </div>
         <!-- the door -->
         <div data-door class="absolute inset-0 origin-left" style="transform-style: preserve-3d;">
@@ -70,7 +70,8 @@ const ritual = [
         <div class="pointer-events-none absolute -inset-4 border border-gold/30" style={`clip-path:${coffin}`}></div>
       </div>
     </div>
-    <div data-door-copy class="pointer-events-none absolute inset-x-0 bottom-[8svh] px-5 text-center">
+    <div data-door-vignette class="pointer-events-none absolute inset-0 opacity-0" style="background: radial-gradient(ellipse at center, transparent 35%, rgba(11,10,9,.85) 100%);"></div>
+    <div data-door-copy class="pointer-events-none absolute inset-x-0 bottom-[10svh] px-5 text-center">
       <p class="eyebrow">You're inside</p>
       <h2 class="h-display mt-3 text-4xl drop-shadow-[0_2px_20px_rgba(0,0,0,.9)] md:text-6xl">Welcome to the parlor</h2>
       <p class="mt-3 text-xl text-foreground drop-shadow-[0_2px_12px_rgba(0,0,0,.9)]">Candles lit. Door shut. Nobody else in the room.</p>
